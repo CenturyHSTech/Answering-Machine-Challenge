@@ -1,6 +1,7 @@
 # Answering Machine Conditional Unit Challenge
 
-A Python 3 If Structure challenge with unit tests. Your job: program Python to automatically answer calls or not based on the rules below.
+A Python 3 If Structure challenge with unit tests. 
+**Your job**: program Python to automatically answer calls or not based on [the rules below](#rules).
 
 ## Instructions:
 1. Clone your project.
@@ -45,29 +46,29 @@ A Python 3 If Structure challenge with unit tests. Your job: program Python to a
 * if it's after 10pm or before 7am, don't answer (no matter who it is)
 
 ### Inputs:
-* **answer_call()** receives four inputs (string boolean string): caller_code, same_area_code, hour, and minute
-  * **caller_codes**: are as follows:
-    * "U" = unknown
-    * "F" = friend
-    * "R" = relative
-    * "T" = telemarketer
-  * **same_area_code** is a Boolean
-    * True = same area code as yours
-    * False = different area code as yours
-  * **hour** is an integer and stands for current hour and is in the 24-hour (military time) format
-    * 0 = represents 12am (midnight)
-    * 9 = represents 9am
-    * 12 = represents 12 noon (pm)
-    * 14 = represents 2pm
-    * 22 = represents 10pm
-  * **minute** is an integer and stands for current minute
+* **answer_call()** receives four inputs (a string, a boolean, an int, and an int): `caller_code`, `same_area_code`, `hour`, and `minute`
+  * **`caller_codes`**: are as follows:
+    * `"U"` = unknown
+    * `"F"` = friend
+    * `"R"` = relative
+    * `"T"` = telemarketer
+  * **`same_area_code`** is a Boolean
+    * `True` = same area code as yours
+    * `False` = different area code as yours
+  * **`hour`** is an integer and stands for current hour and is in the 24-hour (military time) format
+    * `0` = represents 12am (midnight)
+    * `9` = represents 9am
+    * `12` = represents 12 noon (pm)
+    * `14` = represents 2pm
+    * `22` = represents 10pm
+  * **`minute`** is an integer and stands for current minute
     * the minute must be between 0 and 59
     * no negative numbers are allowed
     * 59 is the maximum number it can be
     
 ### Outputs:
 
-* **answer_call()** returns 1 output (a boolean or a string): 
+* **`answer_call()`** returns 1 output (a boolean or a string): 
     * `True` = answer the call
     * `False` = don't answer the call
     * `Error: hours must be between 0 and 24.` if the hour is a negative number or is more than 24
