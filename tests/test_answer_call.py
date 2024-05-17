@@ -85,7 +85,7 @@ def test_answer_call_for_bad_hour_exceeds_max():
 
 
 def test_answer_call_for_bad_minute_negative():
-    result = screener.answer_call("R", True, -1, 20)
+    result = screener.answer_call("R", True, 12, -1)
     expected = "Error: minute must be between 0 and 59."
     assert result == expected
 
