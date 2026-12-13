@@ -4,22 +4,13 @@ answer_call.py
 """
 
 
+# TODO: Add type annotations and a docstring for Exceeds
 def answer_call():
-    """Brief Description.
-
-    Args:
-        ___[parameter 1]: ___[description of what it does]
-        ___[parameter 1]: ___[description of what it does]
-
-    Returns:
-        ___[return variable]: ___[description]
-    """
-    # TODO: write the code that will pass all tests
-
+    # TODO: Add the 4 required parameters and write the code to pass all tests
     return None
 
 
 if __name__ == "__main__":
-    # TODO: use code to hear to test (without running pytest)
-    result = answer_call()
+    # TODO: Use code here to test your function (without running pytest)
+    result = answer_call("U", True, 9, 0)
     print(result)
