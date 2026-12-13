@@ -4,7 +4,7 @@ version = "0.1.0"
 description = ""
 authors = ["Hundredvisionsguy <winikkc@hsd.k12.or.us>"]
 readme = "README.md"
-packages = [{include = "answer_call"}]
+packages = [{include = "answering_machine"}]
 
 [tool.poetry.dependencies]
 python = "^3.9"
