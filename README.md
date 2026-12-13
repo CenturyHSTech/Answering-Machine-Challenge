@@ -23,7 +23,7 @@ A Python 3 conditional logic (`if`/`elif`/`else`) challenge with automated unit 
 2. Open the VS Code Workspace `answering-machine.code-workspace`.
 3. Make sure the Microsoft Python extension is installed in VS Code.
 4. Open a new terminal in VS Code and run:
-   * `poetry shell`
+   * `poetry env activate`
    * `poetry update`
 5. Open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`), search for **`Python: Select Interpreter`**, and choose the interpreter labeled **`poetry`** on the right.
 6. Run `pytest` in the terminal to confirm your test environment works:
