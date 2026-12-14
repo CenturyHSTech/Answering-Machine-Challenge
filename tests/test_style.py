@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import tokenize
 
+import pytest
+
 from answering_machine import answer_call as screener
 
 TARGET_FILE = Path(screener.__file__)
@@ -26,6 +28,39 @@ def _parse_ast() -> ast.Module:
 
 def _get_top_level_functions(tree: ast.Module) -> list[ast.FunctionDef]:
     return [node for node in tree.body if isinstance(node, ast.FunctionDef)]
+
+
+def _proficient_func_progress() -> tuple[int, int]:
+    """Run all test_proficient_* checks from test_answer_call.py and return (passed, total)."""
+    from tests import test_answer_call
+
+    prof_tests = [
+        fn
+        for name, fn in inspect.getmembers(test_answer_call, inspect.isfunction)
+        if name.startswith("test_proficient_")
+    ]
+    passed = 0
+    for fn in prof_tests:
+        try:
+            fn()
+            passed += 1
+        except Exception:
+            pass
+    return passed, len(prof_tests)
+
+
+_PROF_PASSED, _PROF_TOTAL = _proficient_func_progress()
+
+
+@pytest.fixture(autouse=True)
+def require_half_proficient_functionality():
+    """Fail all style tests until at least half of proficient functional tests pass."""
+    required = (_PROF_TOTAL + 1) // 2
+    if _PROF_PASSED < required:
+        pytest.fail(
+            f"Style checks unlock once at least half of proficient functional tests pass "
+            f"(currently passing {_PROF_PASSED}/{_PROF_TOTAL}; need at least {required})."
+        )
 
 
 # =====================================================================

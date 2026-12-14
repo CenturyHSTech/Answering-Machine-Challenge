@@ -27,7 +27,7 @@ A Python 3 conditional logic (`if`/`elif`/`else`) challenge with automated unit 
    * `poetry update`
 5. Open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`), search for **`Python: Select Interpreter`**, and choose the interpreter labeled **`poetry`** on the right.
 6. Run `pytest` in the terminal to confirm your test environment works:
-   * You should see initial failures across `test_answer_call.py`, `test_answer_call_exceeds.py`, and `test_style.py` before you begin coding.
+   * You should see initial failures across `test_answer_call.py` and `test_style.py` before you begin coding.
    * If `pytest` does not run, verify that Poetry is installed and re-select the Poetry Python interpreter.
 7. Open `answering_machine/answer_call.py` and implement the `answer_call()` function.
    * Add the 4 required parameters in the exact order listed under [Inputs](#inputs).
@@ -125,6 +125,7 @@ To earn an **Exceeds (4/4)** in Functionality, your solution must also handle th
 Your submission is evaluated on both **Functionality** and **Coding Style** (each scored out of 4):
 
 ### Proficient Coding Style (PEP 8 & Structure)
+NOTE: Style checks unlock once at least half of the proficient functional tests (9 / 17) are passing
 * **Naming:** Use descriptive `snake_case` names for all functions, parameters, and variables.
 * **Formatting:** Follow PEP 8 spacing rules—maximum line length of **79 characters**, spaces around comparison operators (`==`, `<`, `>=`) and after commas, **2 blank lines** before top-level function definitions, no trailing whitespace, and a single newline at the end of the file.
 * **Control Flow:** Use conditional statements (`if`/`elif`/`else`) combined with compound boolean operators (`and`, `or`) rather than deeply nested logic.
