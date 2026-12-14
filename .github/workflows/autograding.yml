@@ -85,7 +85,6 @@ jobs:
         run: |
           if poetry run pytest \
             tests/test_answer_call.py \
-            tests/test_answer_call_exceeds.py \
             tests/test_style.py \
             --junitxml=pytest-results.xml; then
             echo "exit_code=0" >> "$GITHUB_OUTPUT"
@@ -111,12 +110,15 @@ jobs:
 
           expected_files = (
               "test_answer_call.py",
-              "test_answer_call_exceeds.py",
               "test_style.py",
           )
           per_file = {
               name: {"passed": 0, "failed": 0, "skipped": 0}
               for name in expected_files
+          }
+          func_tiers = {
+              "proficient": {"passed": 0, "failed": 0, "skipped": 0},
+              "exceeds": {"passed": 0, "failed": 0, "skipped": 0},
           }
           style_tiers = {
               "proficient": {"passed": 0, "failed": 0, "skipped": 0},
@@ -173,7 +175,6 @@ jobs:
                               for part in reversed(module_parts)
                               if part in {
                                   "test_answer_call",
-                                  "test_answer_call_exceeds",
                                   "test_style",
                               }
                           ),
@@ -189,33 +190,40 @@ jobs:
                   error = case.find("error")
                   skip = case.find("skipped")
 
-                  style_bucket = None
-                  if test_file == "test_style.py":
-                      if "exceeds" in case_name:
-                          style_bucket = style_tiers["exceeds"]
-                      else:
-                          style_bucket = style_tiers["proficient"]
+                  tier_bucket = None
+                  if test_file == "test_answer_call.py":
+                      tier_bucket = (
+                          func_tiers["exceeds"]
+                          if "exceeds" in case_name
+                          else func_tiers["proficient"]
+                      )
+                  elif test_file == "test_style.py":
+                      tier_bucket = (
+                          style_tiers["exceeds"]
+                          if "exceeds" in case_name
+                          else style_tiers["proficient"]
+                      )
 
                   if failure is not None or error is not None:
                       result = failure if failure is not None else error
                       details = result.get("message") or (result.text or "").strip()
                       failures.append((name, details))
                       counts["failed"] += 1
-                      if style_bucket is not None:
-                          style_bucket["failed"] += 1
+                      if tier_bucket is not None:
+                          tier_bucket["failed"] += 1
                   elif skip is not None:
                       skipped.append(name)
                       counts["skipped"] += 1
-                      if style_bucket is not None:
-                          style_bucket["skipped"] += 1
+                      if tier_bucket is not None:
+                          tier_bucket["skipped"] += 1
                   else:
                       counts["passed"] += 1
-                      if style_bucket is not None:
-                          style_bucket["passed"] += 1
+                      if tier_bucket is not None:
+                          tier_bucket["passed"] += 1
 
               # --- CO 1 & CO 2: Functionality & Data Structures (out of 4) ---
-              func_prof = per_file["test_answer_call.py"]
-              func_exc = per_file["test_answer_call_exceeds.py"]
+              func_prof = func_tiers["proficient"]
+              func_exc = func_tiers["exceeds"]
               func_prof_total = func_prof["passed"] + func_prof["failed"] + func_prof["skipped"]
               func_total = func_prof_total + func_exc["passed"] + func_exc["failed"] + func_exc["skipped"]
               func_passed = func_prof["passed"] + func_exc["passed"]
