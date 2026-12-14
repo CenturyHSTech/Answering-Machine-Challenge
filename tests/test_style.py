@@ -9,8 +9,6 @@ from pathlib import Path
 import re
 import tokenize
 
-import pytest
-
 from answering_machine import answer_call as screener
 
 TARGET_FILE = Path(screener.__file__)
@@ -120,7 +118,7 @@ def test_style_proficient_comma_and_operator_spacing():
     violations = []
     comparison_ops = {"==", "!=", "<=", ">=", "<", ">"}
 
-    with TARGET_FILE.open("rb") as f:
+    with TARGET_FILE.open("r", encoding="utf-8") as f:
         tokens = list(tokenize.generate_tokens(f.readline))
 
     for i, tok in enumerate(tokens):
@@ -165,7 +163,7 @@ def test_style_proficient_decision_comments():
     ]
 
     meaningful_comments = []
-    with TARGET_FILE.open("rb") as f:
+    with TARGET_FILE.open("r", encoding="utf-8") as f:
         for tok in tokenize.generate_tokens(f.readline):
             if tok.type == tokenize.COMMENT:
                 in_func = any(start <= tok.start[0] <= end for start, end in func_ranges)

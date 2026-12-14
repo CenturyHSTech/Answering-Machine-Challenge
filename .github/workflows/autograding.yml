@@ -51,7 +51,10 @@ jobs:
               if line.strip()
           ]
 
-          unauthorized = [f for f in changed_files if f != allowed_file]
+          unauthorized = [
+              f for f in changed_files
+              if f != allowed_file and not f.startswith(".vscode/")
+          ]
           commit_count = int(
               subprocess.check_output(
                   ["git", "rev-list", "--count", f"{initial_commit}..HEAD"],
