@@ -56,9 +56,14 @@ A Python 3 conditional logic (`if`/`elif`/`else`) challenge with automated unit 
 
 ### Additional (Exceeds) Rules
 To earn an **Exceeds (4/4)** in Functionality, your solution must also handle these exact edge cases:
-* **Exact 7:00 AM Start:** Calls at `6:59` (`hour=6, minute=59`) **should not** be answered (`False`); calls at `7:00` sharp (`hour=7, minute=0`) **should** be answered (`True`).
-* **Exact 10:00 PM Cutoff:** Calls at `22:00` (10:00 PM sharp) **should** be answered (`True`, assuming caller rules pass), while calls at `22:01` or later **should not** be answered (`False`).
-* **Midnight (`0` and `24`):** Both `0` (`0:00`) and `24` (`24:00`) represent midnight and **should not** be answered (`False`). However, `24` is only valid when `minute` is `0`—any non-zero minute with hour `24` (such as `24:05`) is invalid and must return `"Error: hours must be between 0 and 24."`
+* **Exact 7:00 AM Start:** 
+  * Calls at `6:59` (`hour=6, minute=59`) **should not** be answered (`False`)
+  * calls at `7:00` sharp (`hour=7, minute=0`) **should** be answered (`True`)
+* **Exact 10:00 PM Cutoff:** 
+  * Calls at `22:00` (10:00 PM sharp) **should** be answered (`True`, assuming caller rules pass), 
+  * while calls at `22:01` or later **should not** be answered (`False`).
+* **Midnight (`0` and `24`):** Both `0` (`0:00`) and `24` (`24:00`) represent midnight and **should not** be answered (`False`). 
+  * However, `24` is only valid when `minute` is `0`—any non-zero minute with hour `24` (such as `24:05`) is invalid and must return `"Error: hours must be between 0 and 24."`
 * **Validation Priority:** If **both** `hour` and `minute` are invalid, validate `hour` first and return the hour error message.
 * **Case-Insensitive Caller Codes:** Lowercase caller codes (`"u"`, `"f"`, `"r"`, `"t"`) must work the same as uppercase.
 
@@ -77,7 +82,13 @@ To earn an **Exceeds (4/4)** in Functionality, your solution must also handle th
   * `True` = Same area code as yours
   * `False` = Different area code as yours
 * **`hour`** (`int`): Current hour in 24-hour (military) time (`0`–`24`)
-  * Examples: `0` = 12:00 AM (midnight), `7` = 7:00 AM, `12` = 12:00 PM (noon), `14` = 2:00 PM, `22` = 10:00 PM, `24` = 12:00 AM (end of day)
+  * Examples: 
+    * `0` = 12:00 AM (midnight)
+    * `7` = 7:00 AM
+    * `12` = 12:00 PM (noon)
+    * `14` = 2:00 PM
+    * `22` = 10:00 PM
+    * `24` = 12:00 AM (end of day)
 * **`minute`** (`int`): Current minute (`0`–`59`)
 
 ### Outputs
