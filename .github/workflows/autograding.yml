@@ -213,7 +213,7 @@ jobs:
                       if style_bucket is not None:
                           style_bucket["passed"] += 1
 
-              # --- Outcome 1 & 2: Functionality & Data Structures (out of 4) ---
+              # --- CO 1 & CO 2: Functionality & Data Structures (out of 4) ---
               func_prof = per_file["test_answer_call.py"]
               func_exc = per_file["test_answer_call_exceeds.py"]
               func_prof_total = func_prof["passed"] + func_prof["failed"] + func_prof["skipped"]
@@ -230,7 +230,7 @@ jobs:
                   all_ok=not unauthorized_files,
               )
 
-              # --- Outcome 4: Coding Style & Structure (out of 4) ---
+              # --- CO 4: Coding Style & Structure (out of 4) ---
               style_prof = style_tiers["proficient"]
               style_exc = style_tiers["exceeds"]
               style_prof_total = style_prof["passed"] + style_prof["failed"] + style_prof["skipped"]
@@ -247,9 +247,12 @@ jobs:
                   all_ok=not unauthorized_files,
               )
 
-              if unauthorized_files:
+              # Prevent untouched starter code from earning 1/4 style points
+              if unauthorized_files or (not edited_target and func_passed == 0):
                   func_score = 0
                   style_score = 0
+              elif func_passed == 0 and style_score > 1:
+                  style_score = 1
 
               passed = sum(counts["passed"] for counts in per_file.values())
               failed = sum(counts["failed"] for counts in per_file.values())
@@ -284,10 +287,14 @@ jobs:
 
               lines.extend(
                   [
-                      "### Course Outcome Scores",
+                      "### Automated Course Outcome Check",
                       "",
-                      f"- **Functionality & Data Structures: {func_score} / 4**",
-                      f"- **Coding Style & Code Structure: {style_score} / 4**",
+                      f"- **Functionality & Data Structures (CO 1 & CO 2): {func_score} / 4**",
+                      f"- **Coding Style & Code Structure (CO 4): {style_score} / 4**",
+                      "",
+                      "> *Note: Automated checks verify logic, edge cases, and PEP 8 formatting. "
+                      "Final scores across all four Course Outcomes—including variable/comment clarity (CO 4) "
+                      "and local testing/commit hygiene (CO 3)—are confirmed by your teacher.*",
                       "",
                   ]
               )
@@ -304,7 +311,7 @@ jobs:
 
               lines.extend(
                   [
-                      "### Dev Tools & Git Hygiene",
+                      "### Dev Tools & Git Hygiene (CO 3)",
                       "",
                       f"- Target file (`answering_machine/answer_call.py`) edited: {'✅ Yes' if edited_target else '❌ No'}",
                       f"- Only allowed file modified: {'✅ Yes' if not unauthorized_files else '❌ No'}",
@@ -332,13 +339,13 @@ jobs:
                       "",
                       "### Rubric (applies to both Functionality and Coding Style)",
                       "",
-                      "- **0/4**: No tests pass (or unauthorized files were modified)",
+                      "- **0/4**: No tests pass (or untouched starter / unauthorized edits)",
                       "- **1/4**: Half or fewer of the proficient tests pass",
                       "- **2/4**: More than half of the proficient tests pass",
                       "- **3/4**: All proficient tests pass",
                       "- **4/4**: All proficient and exceeds tests pass",
                       "",
-                      "#### Coding Style Course Outcome",
+                      "#### Coding Style Course Outcome (CO 4)",
                       "> *Students will write readable and maintainable code by following established coding style and usability conventions.*",
                       "> - Uses descriptive variable names that clearly reflect their purpose in the algorithm.",
                       "> - Formats code cleanly with consistent indentation and concise comments explaining key decision points.",
