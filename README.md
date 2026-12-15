@@ -133,10 +133,42 @@ NOTE: Style checks unlock once at least half of the proficient functional tests 
 
 ### Exceeds Coding Style
 * **Docstrings:** Write a clear module docstring at the top of `answer_call.py` and complete docstrings (with `Args:` and `Returns:`) for `answer_call()` and any helper functions.
-* **Type Annotations:** Add Python type hints to all function parameters and return types (e.g., `def answer_call(caller_code: str, same_area_code: bool, hour: int, minute: int) -> bool | str:`).
+* **Type Annotations:** Add Python type hints to all function parameters and return types.
+
+<details>
+<summary><strong>Click to view examples of Docstrings and Type Annotations</strong></summary>
+
+<br>
+
+```python
+# Use | when a parameter accepts more than one type (int or float)
+def apply_tax(amount: int | float, tax_rate: float) -> float:
+    """Calculates the total price after applying sales tax.
+
+    Args:
+        amount: The base price before tax (int or float).
+        tax_rate: The tax rate as a decimal (for example, 0.08).
+
+    Returns:
+        The final price including tax.
+    """
+    tax = amount * tax_rate
+    return amount + tax
+
+
+# Use -> None when a function does not return a value (omit Returns: in the docstring)
+def log_receipt(total: float, is_paid: bool) -> None:
+    """Prints a formatted receipt line to the console.
+
+    Args:
+        total: The final dollar amount to display.
+        is_paid: Whether payment has been completed.
+    """
+    status = "PAID" if is_paid else "UNPAID"
+    print(f"Total: ${total:.2f} [{status}]")
 
 ---
-
+</details>
 ## Grading Rubric (4-Point Scale)
 
 Applied independently to **Functionality & Data Structures** and **Coding Style & Code Structure**:
