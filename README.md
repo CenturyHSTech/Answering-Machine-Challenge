@@ -167,8 +167,10 @@ def log_receipt(total: float, is_paid: bool) -> None:
     status = "PAID" if is_paid else "UNPAID"
     print(f"Total: ${total:.2f} [{status}]")
 
----
+```
 </details>
+
+---
 ## Grading Rubric (4-Point Scale)
 
 Applied independently to **Functionality & Data Structures** and **Coding Style & Code Structure**:
